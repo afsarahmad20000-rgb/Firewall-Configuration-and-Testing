@@ -1,0 +1,47 @@
+# Real UFW output captured while running the task commands (Ubuntu 24.04)
+
+$ ufw status numbered
+Status: active
+
+$ ufw deny 23/tcp
+Rule added
+
+$ ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 23/tcp                     DENY IN     Anywhere                  
+
+
+$ ufw allow 22/tcp
+Rule added
+
+$ ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+23/tcp                     DENY IN     Anywhere                  
+22/tcp                     ALLOW IN    Anywhere                  
+
+
+$ iptables -S ufw-user-input
+-N ufw-user-input
+-A ufw-user-input -p tcp -m tcp --dport 23 -j DROP
+-A ufw-user-input -p tcp -m tcp --dport 22 -j ACCEPT
+
+$ ufw delete deny 23/tcp
+Rule deleted
+
+$ ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                  
+
+
